@@ -21,11 +21,12 @@ flowchart TD
     F --> G["Fix release issues only"]
     G --> H["Merge release into main"]
     H --> I["Tag the production release"]
-    G --> J["Merge release back into develop"]
+    I --> J["Merge release back into develop"]
     B --> K["Create hotfix branch from main"]
     K --> L["Fix critical production issue"]
     L --> M["Merge hotfix into main"]
-    L --> N["Merge hotfix into develop"]
+    M --> N["Tag patch release"]
+    N --> O["Merge hotfix into develop"]
 ```
 
 ## Branch Structure
@@ -187,7 +188,7 @@ flowchart TD
     C --> D["Final validation"]
     D --> E["Merge release into main"]
     E --> F["Tag release"]
-    D --> G["Merge release back into develop"]
+    F --> G["Merge release back into develop"]
 ```
 
 Example:
@@ -242,7 +243,7 @@ flowchart TD
     E --> F["Validate the fix"]
     F --> G["Merge into main"]
     G --> H["Tag patch release"]
-    F --> I["Merge into develop or active release branch"]
+    H --> I["Merge into develop or active release branch"]
 ```
 
 Example:
@@ -399,10 +400,10 @@ git pull origin develop
 git checkout -b feature/add-profile-page
 
 # edit files
+pytest
+
 git add app/profile.py tests/test_profile.py
 git commit -m "feat(profile): add profile page"
-
-pytest
 ```
 
 Finish when approved:
@@ -445,10 +446,10 @@ git pull origin main
 git checkout -b hotfix/payment-validation
 
 # edit files
+pytest
+
 git add app/payments.py tests/test_payments.py
 git commit -m "fix(payment): reject expired cards"
-
-pytest
 ```
 
 Finish when approved:
