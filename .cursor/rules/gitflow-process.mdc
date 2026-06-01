@@ -1,0 +1,88 @@
+---
+description: Enforces Gitflow branching practices and Conventional Commit guidance for AI agents.
+alwaysApply: false
+---
+# Gitflow Process Enforcement
+
+Before making code changes or completing implementation tasks, follow this Gitflow and version control process.
+
+## Branch Structure & Purpose
+
+### Main Branches
+
+- `main` or `master`: Production-ready code only. Contains stable, tested releases.
+- `develop`: Integration branch for completed feature work before release. Feature branches merge back here.
+
+### Supporting Branches
+
+- `feature/*`: New features or enhancements developed from `develop`.
+- `release/*`: Release preparation branches created from `develop`.
+- `hotfix/*`: Critical production fixes created from `main` or `master`.
+
+## Branch Context
+
+- Check the current branch before modifying code with `git branch --show-current` or equivalent.
+- Do not make code changes directly on `main`, `master`, or `develop`.
+- Create feature branches from `develop`.
+- Create production hotfix branches from `main` or `master`, matching the repository default.
+
+## Branch Naming
+
+- Feature branches: `feature/short-description-name`
+- Release branches: `release/vX.X.X`
+- Hotfix branches: `hotfix/short-description-name`
+
+## Hotfixes
+
+- Use hotfix branches only for critical production issues.
+- Create hotfix branches from the production branch, normally `main`.
+- Pull the latest production branch before creating the hotfix branch.
+- After a hotfix is completed, it must be merged back into both `main` and `develop` when the user explicitly asks for merges.
+
+Example hotfix flow:
+
+```bash
+git checkout main
+git pull origin main
+git checkout -b hotfix/critical-bug-fix
+```
+
+## Commit Messages
+
+- When the user explicitly asks for a commit, use Conventional Commit format: `type(scope): description`.
+- Valid types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, and `chore`.
+- Example: `feat(auth): add JWT token validation`
+
+## Commit & Merge Rules
+
+- Keep commits focused on a single logical change.
+- Do not mix unrelated refactors, formatting, or cleanup into feature or hotfix commits.
+- Commit only after local validation has been run or the reason validation could not run is documented.
+- Do not merge branches unless the user explicitly asks for a merge.
+- Before any user-requested merge, check `git status`, confirm the source and target branches, and verify the working tree is clean.
+
+## Merge Strategy
+
+- Prefer `git merge --no-ff` for user-requested feature, release, and hotfix merges to preserve branch history.
+- Do not use `git merge --ff` or `git merge --squash` for merges into `main` unless the user explicitly requests that strategy.
+- Never merge into `main`, `master`, or `develop` without explicit user instruction.
+- Do not resolve merge conflicts by discarding user changes unless the user explicitly approves that resolution.
+
+Example merge command:
+
+```bash
+git merge --no-ff feature/user-dashboard
+```
+
+## Task Flow
+
+1. Research and review the existing code before editing.
+2. Confirm work is happening on a correct, dedicated branch.
+3. Make the requested changes.
+4. Test and validate changes locally when practical.
+5. Stage and commit only when the user explicitly asks for a commit.
+
+## Restricted Actions
+
+- Do not push or create pull requests without explicit user instruction.
+- Never force-push, merge branches, or run destructive git commands unless explicitly approved.
